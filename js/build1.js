@@ -33,9 +33,7 @@ BUILD.A01={ // 中央の浮島温室
     k.sign('n:A01',0,PIERY+3.3,16.6,0,3.6,.8,{i:0,n:1});k.sign('n:A01',0,PIERY+3.3,-16.6,Math.PI,3.6,.8,{i:0,n:1})},
   int(k){const Y=PIERY;k.at(0,Y,0,0,k=>{ // 水盤と植栽
     k.lathe(0,0,[[6.2,0],[6.2,.6],[5.9,.6]],MT.tileM,32);k.lathe(0,0,[[5.9,.6],[5.9,.1]],MT.tileB,32,{flip:0});k.cyl(0,.42,0,5.9,.03,MT.water,32,{glass:1,al:.55});k.col(-5.6,0,-3,5.6,.6,3);k.col(-3,0,-5.6,3,.6,5.6);k.col(-4.6,0,-4.6,4.6,.6,4.6);
-    for(let i=0;i<42;i++){const a=i*2.4,r=1+4.5*Math.sqrt(k.R());const x=Math.sin(a)*r,z=Math.cos(a)*r,s=.3+k.R()*.45;k.cyl(x,.455,z,s,.02,col(MT.grn,i%3?'#5f9a58':'#84b56a'),9);if(i%6==0){k.cyl(x,.47,z,.02,.2,MT.grn,5);k.blob(x,.75,z,.12,.09,.12,'#f0c6cf',5,.2)}}
-    k.cyl(0,.1,0,.5,1.3,MT.concL,12,{r2:.35});k.cyl(0,1.4,0,1.1,.18,MT.concL,20,{r2:1.3});for(let i=0;i<20;i++)k.leaf(Math.sin(i*2.4)*.7,1.5,Math.cos(i*2.4)*.7,1,TL.REED,'#6fa85a',2,.9);
-    for(let i=0;i<20;i++){const a=(i+.5)/20*6.2832;if(Math.abs(Math.sin(a))<.2)continue;const r=12.6+(i%2)*.9,x=Math.sin(a)*r,z=Math.cos(a)*r;k.cyl(x,0,z,1.35,.5,MT.block,10);k.cyl(x,.48,z,1.25,.04,MT.soil,10);k.col(x-1.1,0,z-1.1,x+1.1,1.4,z+1.1);if(i%2){k.tube([[x,.4,z],[x+.2,2.5,z],[x,4.6,z+.2]],.12,MT.woodD,6);for(let j=0;j<9;j++){const b=j/9*6.283;k.at(x,4.5,z+.2,b,q=>{q.quad([-.5,.2,0],[.5,.2,0],[.45,.2,1.2],[-.45,.2,1.2],mt(TL.CONI,hx('#5f9a4a'),1,0,FL.LEAF,.5),{n:[0,1,0]});q.quad([-.45,.2,1.2],[.45,.2,1.2],[.3,-.6,2.2],[-.3,-.6,2.2],mt(TL.CONI,hx('#4f8a44'),1,0,FL.LEAF,.7),{n:[0,1,0]})})}}else{k.blob(x,1.3,z,.9,.7,.9,['#4f8f4a','#6fa452','#3f7f55'][i%3],16,.9);k.blob(x,1.5,z,.7,.5,.7,['#d98aa0','#e6c85a','#f1eee0'][i%3],5,.35)}k.sign('nm'+(i%16),x*.86,.32,z*.86,a+Math.PI,.3,.11,{doc:null})}
+waterGarden(k);
     for(const a of[.9,2.2,4.1,5.4])k.at(Math.sin(a)*8.6,0,Math.cos(a)*8.6,a+Math.PI,q=>q.bench(0,0));
     k.at(3.2,0,14.2,Math.PI,q=>{q.sign('g:A01',0,1.25,0,0);q.cb(0,0,-.05,.7,.75,.05,MT.steel)});k.at(-3.4,0,-14,0,q=>{q.sign('chart',0,1.4,0,0);q.cb(0,0,-.05,1.4,.95,.05,MT.steel)})});
     k.lamps.push([0,8,0,2.2])}
