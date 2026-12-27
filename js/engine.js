@@ -225,13 +225,16 @@ const KV=`#version 300 es
 layout(location=0)in vec2 aP;out vec2 vQ;void main(){vQ=aP;gl_Position=vec4(aP,.99999,1.);}`;
 const KF=`#version 300 es
 ${COMMON}
-uniform mat4 uIV;in vec2 vQ;out vec4 o;
+uniform mat4 uIV;uniform vec4 uBow,uHalo;in vec2 vQ;out vec4 o;
+vec3 spec(float t){return clamp(vec3(1.-abs(t-.12)*2.3+smoothstep(.82,1.,t)*.45,1.-abs(t-.42)*2.4,1.-abs(t-.76)*2.5),0.,1.)*smoothstep(0.,.16,t)*smoothstep(1.,.84,t);}
 void main(){vec4 q=uIV*vec4(vQ,1.,1.);vec3 d=normalize(q.xyz/q.w-uCam);vec3 c=sky(d);
  if(d.y>.0){vec2 u=d.xz/(d.y+.16)*1.05;vec2 w=vec2(fbm(u*1.1+1.7),fbm(u*1.1+8.3))-.5;vec2 b=u*1.25+w*.9+uTime*.0035;
   float n=fbm(b+3.),f1=fbm(b*3.3-uTime*.004),f2=vn(b*19.)*.5+vn(b*41.)*.25;float den=n*.86+f1*.30+f2*.07;float m=smoothstep(.535,.80,den)*smoothstep(.0,.10,d.y)*uCloud;
   float l2=fbm(b+uSun.xz*.30+3.);float lit=clamp(.58+(n-l2)*2.6+(f1-.5)*.35,0.,1.);vec3 cc=mix(uAmbS*.72+uHor*.34,uHor*.30+uSunC*.50+uAmbS*.40,lit);c=mix(c,cc,m*.9);
   if(uNight>.05){vec2 g=d.xz/(1.+d.y)*160.;vec2 i=floor(g);float h=h21(i);vec2 f=fract(g)-.5;float s=step(.985,h)*(1.-smoothstep(.0,.3,length(f-(vec2(h21(i+3.),h21(i+9.))-.5)*.5)));c+=s*uNight*(1.-m)*vec3(.8,.9,1.)*(.4+.6*h21(i+1.))*smoothstep(0.,.3,d.y);}
  }
+ if(uBow.w>.004&&d.y>-.02){float a=degrees(acos(clamp(dot(d,uBow.xyz),-1.,1.)));vec3 b=spec((42.6-a)/2.6)*.34+spec((a-50.4)/3.6)*.13;c+=b*uBow.w*(uHor*.7+.25)*smoothstep(-.01,.05,d.y);c*=1.+.05*uBow.w*smoothstep(40.5,34.,a);}
+ if(uHalo.w>.004&&d.y>.01){vec2 q=d.xz/d.y*uHalo.y-uHalo.xz;float r=length(q),e=r-26.,k=exp(-length(q-vec2(0))*.0);vec3 h=vec3(exp(-pow((e+1.3)/1.5,2.)),exp(-pow(e/1.5,2.)),exp(-pow((e-1.4)/1.7,2.)))*1.25+vec3(.12,.34,.40)*exp(-abs(e)*.16);c+=h*uHalo.w*k;}
  o=enc(c);}`;
 const PV=`#version 300 es
 layout(location=0)in vec2 aP;out vec2 q;void main(){q=aP*.5+.5;gl_Position=vec4(aP,0.,1.);}`;
@@ -336,7 +339,7 @@ const E={
     for(const[l,o]of[[5,0],[6,16]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,32,o);gl.vertexAttribDivisor(l,1)}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,this.ib);gl.bindVertexArray(null);return{v,n:base.n,k:arr.length/8}},
   use(p,s){gl.useProgram(p.p);const u=p.u;const set=(k,f,...a)=>{if(u[k])gl[f](u[k],...a)};
     for(const k of['uSun','uSunC','uAmbS','uAmbG','uZen','uHor','uCam','uLampC'])set(k,'uniform3fv',s[k]);for(const k of['uNight','uTime','uFog','uCloud','uHz'])set(k,'uniform1f',s[k]);
-    for(const k of['uWx','uAq','uAp','uAf','uLo','uLp','uLg','uLn','uWs','uWd','uWc'])set(k,'uniform4fv',s[k]||Z4);set('uSM','uniformMatrix4fv',false,s.uSM);set('uLamp','uniform4fv',s.uLamp);set('uSh','uniform1i',0);set('uMat','uniform1i',1);set('uSign','uniform1i',2);set('uSplat','uniform1i',3);set('uRef','uniform1i',4);
+    for(const k of['uBow','uHalo','uWx','uAq','uAp','uAf','uLo','uLp','uLg','uLn','uWs','uWd','uWc'])set(k,'uniform4fv',s[k]||Z4);set('uSM','uniformMatrix4fv',false,s.uSM);set('uLamp','uniform4fv',s.uLamp);set('uSh','uniform1i',0);set('uMat','uniform1i',1);set('uSign','uniform1i',2);set('uSplat','uniform1i',3);set('uRef','uniform1i',4);
     gl.vertexAttrib4f(5,0,0,0,1);gl.vertexAttrib4f(6,0,1,1,1);return u}
 };
 const frustum=m=>{const p=[];for(const[i,s]of[[0,1],[0,-1],[1,1],[1,-1],[2,1],[2,-1]]){const a=m[3]+s*m[i],b=m[7]+s*m[4+i],c=m[11]+s*m[8+i],d=m[15]+s*m[12+i],l=Math.hypot(a,b,c);p.push([a/l,b/l,c/l,d/l])}return p};
