@@ -90,7 +90,7 @@ W3.hill=function(){const q=(b,r,y)=>{const[x,z]=polar(b,r);return[x,y,z]},off=(b
     S(HILL.ramps[1]-mb(10,650),650,0,'c',{fn:k=>{k.sign('g:C12',0,1.35,0,0,undefined,undefined,{n:1});k.cb(0,-.3,-.05,.7,1.1,.05,MT.steel);k.at(2.2,0,0,0,q=>{q.sign('board',0,1.6,0,0,undefined,undefined,{n:1,doc:'dai',label:'西の台の掲示板を読む'});for(const s of[-1,1])q.scb(s*.85,-.3,-.05,.08,2.6,.08,MT.wood)})}});
     for(const[b,r]of[[HILL.ax+1.1,HILL.crest-4],[227,650],[250,HILL.st[1]+4.2]]){const[x,z]=polar(b,r),f=frameOf('hn',x,z,0,H(x,z),3),k=new Kit(f);k.horns(0,0);this.add(k,f)}
     HILL.st.forEach((rs,i)=>{const W=(HILL.ramps[1]-HILL.ramps[0]-mb(26,rs))/4;for(let j=0;j<4;j+=2){const b=HILL.ramps[1]-mb(13,rs)-(j+1)*W;S(b,rs-6.4,Math.PI,'k'+i+j,{fn:k=>{k.bikeshed(0,0,0,16)}})}})}
-  /* 塔 */const W1=(HILL.ramps[1]-HILL.ramps[0]-mb(26,HILL.st[1]))/4;for(const[b,r,kind,h]of[[278,805,4,30],[217.5,805,5,31],[HILL.ramps[1]-mb(13,HILL.st[1])-W1,HILL.st[1]-13,6,34]]){const[x,z]=polar(b,r),f=frameOf('tw'+kind,x,z,Math.atan2(-x,-z),H(x,z),14),k=new Kit(f);hillTower(k,kind,h);this.add(k,f);TOWERS.push({x,z,h,kind})}
+  /* 塔 */const W1=(HILL.ramps[1]-HILL.ramps[0]-mb(26,HILL.st[1]))/4;for(const[b,r,kind,h]of[[278,805,4,30],[217.5,805,5,31],[HILL.ramps[1]-mb(13,HILL.st[1])-W1,HILL.st[1]-13,6,34]]){const[x,z]=polar(b,r),f=frameOf('tw'+kind,x,z,Math.atan2(-x,-z),H(x,z),14),k=new Kit(f);bigger(k,1.42,()=>hillTower(k,kind,h));this.add(k,f);TOWERS.push({x,z,h:h*1.42,kind})}
 };
 const TOWERS=[];
 /* 給水塔 3=絞り杯(螺旋の稜) 4=傘形 5=鋼製八脚 6=細身の漏斗 */
@@ -106,7 +106,7 @@ function hillTower(k,kind,H0){const C=(h)=>col(MT.concL,h);const ring=(r,y,w,M,n
   else{k.lathe(0,0,[[1.5,-.3],[1.05,1.4],[.95,H0*.72],[1.15,H0*.77],[2.9,H0*.87],[3.1,H0*.885],[3.1,H0*.985],[2.8,H0],[.01,H0+.5]],col(MT.pearl,'#bcd3df'),32);k.lathe(0,0,[[3.13,H0*.90],[3.13,H0*.925]],MT.coral,32);ring(3,H0+.75,.03,MT.steel);for(let i=0;i<14;i++){const a=i/14*6.2832;k.cb(Math.sin(a)*3,H0-.05,Math.cos(a)*3,.035,.8,.035,MT.steel)}for(let y=1;y<H0*.74;y+=.45)k.cb(1.14,y,0,.05,.04,.4,MT.steel);k.at(0,0,1.05,0,q=>q.box(-.42,0,-.3,.42,2,.12,MT.teal))}
   const r=kind===5?5:kind===3?4.4:1.7;k.col(-r*.8,-1,-r*.8,r*.8,H0,r*.8,'c');const g=kind===6?2.6:6.4;k.box(-g,-.9,-g,g,.1,g,MT.concD,{skip:'d'});k.floor(-g,-g,g,g,.1);if(kind!==6)for(const s of[-1,1]){k.quad([s*g,.1,g],[s*g,.1,-g],[s*g,1.5,-g],[s*g,1.5,g],MT.mesh,{uv:[[0,1.4],[12,1.4],[12,0],[0,0]]});k.quad([-g,.1,s*g],[g,.1,s*g],[g,1.5,s*g],[-g,1.5,s*g],MT.mesh,{uv:[[0,1.4],[12,1.4],[12,0],[0,0]]});k.col(s*g-.05,0,-g,s*g+.05,1.5,g,'g');k.col(-g,0,s*g-.05,g,1.5,s*g+.05,'g')}}
 BUILD.C11={ext(k){}};BUILD.C12={ext(k){}};
-BUILD.C13={ext(k){hillTower(k,3,42);k.at(4,0,7,0,q=>{q.sign('g:C13',0,1.25,0,0,undefined,undefined,{n:1});q.cb(0,-.2,-.05,.7,.95,.05,MT.steel)})}};
+BUILD.C13={ext(k){bigger(k,1.42,()=>hillTower(k,3,42));k.at(4,0,9.6,0,q=>{q.sign('g:C13',0,1.25,0,0,undefined,undefined,{n:1});q.cb(0,-.2,-.05,.7,.95,.05,MT.steel)})}};
 /* 試作住宅 みつば: 三枚の丸い殻を一本の柱で支える */
 const MB={cy:4.15,ry:1.95,rx:3.4,d:2.7,fl:2.78,p:2.8,L:[60,180,300].map(a=>[Math.sin(a*D2R)*2.7,Math.cos(a*D2R)*2.7,a*D2R]),
   in(x,y,z,i,s=1){const[a,b]=this.L[i],r=Math.hypot(x-a,z-b)/(this.rx*s),v=Math.abs(y-this.cy)/(this.ry*s);return Math.pow(r,this.p)+Math.pow(v,this.p)},

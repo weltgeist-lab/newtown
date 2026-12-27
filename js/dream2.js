@@ -95,7 +95,7 @@ function dreamRooms2(mk){
       k.at(0,0,Rr-.35,Math.PI,q=>dreamDoor(q,MT.teal,'b'));k.at(-2.6,0,2.9,2.4,q=>{q.desk(0,0,0,{pap:1});RI.lamp(q,.4,0,.001);RI.mug(q,-.35,.72,.1)});k.at(2.2,0,-2.3,-.75,q=>q.console(0,0,0,1.8));for(let i=0;i<26;i++){const a=i*2.4,r=1.2+(i%5)*.7;k.dome(...p(a,r,.0),.03+.02*(i%3),{...MT.water,f:0},8,2,{sy:.3})}},
   {box:[-5.4,-1,-5.4,5.4,16.6,5.4],sp:[[0,3.9,180,.1]],tint:[.62,.92,.94,.94],fog:[.10,.24,.27,.022],w:15.2,ca:1.5,wc:.4});
   dreamRooms3(mk);dreamRooms4(mk);
-  /* 街の側の入口: 白い家・団地の階段室・台上給水塔 */const door=(f,x,z,label,to)=>Phys.add(f,{cols:[],floors:[],ramps:[],lifts:[],acts:[{x,z,y:0,r:2,label,warp:to}]},'ext');let nh=0,nd=0;for(const h of HILLB){if(h.k==='h'&&h.j%3===0){door(h,h.t===3?-.8:0,4.9,'玄関をあける','r7');nh++}if(h.k==='d')for(const s of[-18,0,18]){door(h,s,-6.6,'階段室の扉をあける','r8');nd++}}{const f=FACI.C13;door(f,0,5.6,'点検口に入る','r9')}
+  /* 街の側の入口: 白い家・団地の階段室・台上給水塔 */const door=(f,x,z,label,to)=>Phys.add(f,{cols:[],floors:[],ramps:[],lifts:[],acts:[{x,z,y:0,r:2,label,warp:to}]},'ext');let nh=0,nd=0;for(const h of HILLB){if(h.k==='h'&&h.j%3===0){door(h,h.t===3?-.8:0,4.9,'玄関をあける','r7');nh++}if(h.k==='d')for(const s of[-18,0,18]){door(h,s,-6.6,'階段室の扉をあける','r8');nd++}}{const f=FACI.C13;door(f,0,7.9,'点検口に入る','r9')}
 }
 /* ---- 湖に立つ未完の橋脚 ---- */
 function lakePiers(W3x){const P=[[288,96,18,0],[299,72,15,1],[309,104,22,2],[320,78,13,1],[331,110,19,0],[343,86,16,2],[277,70,12,1]],C=col(MT.concL,'#dbd9cb'),D=col(MT.concL,'#c3c6bd');P.forEach(([b,r,h,t],i)=>{const[x,z]=polar(b,r),f=frameOf('pier'+i,x,z,Math.atan2(-x,-z)+.5,0,16),k=new Kit(f);const B=(x0,y0,z0,x1,y1,z1,M=C)=>k.box(x0,y0,z0,x1,y1,z1,M,{bot:1});

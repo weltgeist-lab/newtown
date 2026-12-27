@@ -28,8 +28,8 @@ class Kit{
     this.T={x:0,y:0,z:0,c:1,s:0};this.inside=0;this.R=rng(((f.x||0)*13+(f.z||0)*7+77)|0)}
   at(x,y,z,a,fn){const o=this.T,c=Math.cos(a),s=Math.sin(a);this.T={x:o.x+x*o.c+z*o.s,y:o.y+y,z:o.z-x*o.s+z*o.c,c:o.c*c-o.s*s,s:o.s*c+o.c*s};fn(this);this.T=o;return this}
   loc(x,z){const t=this.T;return[t.x+x*t.c+z*t.s,t.z-x*t.s+z*t.c]}
-  put(m,p,n,cr,a,u,v,M,fl){const t=this.T,f=this.f;const lx=t.x+p[0]*t.c+p[2]*t.s,lz=t.z-p[0]*t.s+p[2]*t.c,nx=n[0]*t.c+n[2]*t.s,nz=-n[0]*t.s+n[2]*t.c;
-    m.v(f.x+lx*f.c+lz*f.s,f.y+t.y+p[1],f.z-lx*f.s+lz*f.c,nx*f.c+nz*f.s,n[1],-nx*f.s+nz*f.c,cr[0],cr[1],cr[2],a,u,v,M.l,fl,M.g,M.sw,clamp(Math.round((t.y+p[1]+.1)*10),1,127)*(M.m?-1:1))}
+  put(m,p,n,cr,a,u,v,M,fl){const t=this.T,f=this.f,S=this.S||1;const lx=(t.x+p[0]*t.c+p[2]*t.s)*S,lz=(t.z-p[0]*t.s+p[2]*t.c)*S,nx=n[0]*t.c+n[2]*t.s,nz=-n[0]*t.s+n[2]*t.c;
+    m.v(f.x+lx*f.c+lz*f.s,f.y+(t.y+p[1])*S,f.z-lx*f.s+lz*f.c,nx*f.c+nz*f.s,n[1],-nx*f.s+nz*f.c,cr[0],cr[1],cr[2],a,u,v,M.l,fl,M.g,M.sw,clamp(Math.round((t.y+p[1]+.1)*10),1,127)*(M.m?-1:1))}
   /* 任意四角形 uv=[[u,v]x4] */
   quad(a,b,c,d,M,o={}){const n=o.n||nrm(crs([b[0]-a[0],b[1]-a[1],b[2]-a[2]],[d[0]-a[0],d[1]-a[1],d[2]-a[2]]));const fl=M.f|(o.i??this.inside?1:0)|(o.fl||0),m=o.glass?(M.f&FL.WET&&!(M.f&FL.EMI)?this.w:this.g):this.m,P=[a,b,c,d];let uv=o.uv;
     if(!uv){if(Math.abs(n[1])>.7)uv=P.map(p=>[p[0]/M.s,p[2]/M.s]);else{const h=Math.hypot(n[0],n[2]),tx=n[2]/h,tz=-n[0]/h;uv=P.map(p=>[(p[0]*tx+p[2]*tz)/M.s,-p[1]/M.s])}}
