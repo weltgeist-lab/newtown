@@ -10,7 +10,7 @@ const pzVo=(()=>{const st=VO(3,{sw:[[-62,-20,2.4,9.2],[62,-20,2.4,9.2]],li:[[-17
 const PZA=Math.PI/2-Math.asin(6/PZR); // 広間と通りの境の角
 
 BUILD.B10={
-  ext(k){const M=MT.tile,V=[MT.coral,MT.teal,MT.yel,MT.sky];
+  ext(k){const M=MT.tile,V=[Cc('#8794dc',.4),MT.teal,Cc('#86d2c2',.4),MT.sky];
     k.shell({x0:-67,z0:-24,x1:67,z1:24,fh:[5,4.6,4.6],M,Mf:[MT.terr,MT.pvc,MT.pvcM],voids:pzVo,ops:{
       f:[[{a:-6,w:4.8,h:3.4,k:'auto'},{a:0,w:4.8,h:3.4,k:'auto'},{a:6,w:4.8,h:3.4,k:'auto'}],[{a:0,w:34,s:.4,h:3.9,m:14,mh:2}],[{a:0,w:34,s:.4,h:3.9,m:14,mh:2}]],
       b:[[],[],[]],l:[[{a:0,w:6,h:3.2,k:'auto'}],[{a:0,w:9,s:.6,h:3.4,m:5}],[{a:0,w:9,s:.6,h:3.4,m:5}]],r:[[{a:0,w:6,h:3.2,k:'auto'}],[{a:0,w:9,s:.6,h:3.4,m:5}],[{a:0,w:9,s:.6,h:3.4,m:5}]]}});

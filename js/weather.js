@@ -1,7 +1,7 @@
 /* ============================================================
    weather.js — 場所ごとに変わる天気。雨・雪・霧・夜・花びら
    ============================================================ */
-const WXR=[['rain','雨',104,335,78,'この一帯だけ、雨が降っています'],['snow','雪',338,318,66,'季節のちがう場所に入りました'],['fog','霧',297,420,84,'霧が出てきました'],['night','夜',32,335,52,'ここだけ、もう夜です'],['petal','花',214,430,62,'花びらが舞っています'],['shower','天気雨',258,690,70,'晴れたまま、雨が降っています'],['aero','青空',336,528,72,'空が、いちばん青いところに来ました']].map(([k,ja,b,r,R,t])=>{const[x,z]=polar(b,r);return{k,ja,x,z,R,t}});
+const WXR=[['rain','雨',129,497,70,'この一帯だけ、雨が降っています'],['snow','雪',338,318,66,'季節のちがう場所に入りました'],['fog','霧',297,420,84,'霧が出てきました'],['night','夜',32,335,52,'ここだけ、もう夜です'],['petal','花',214,430,62,'花びらが舞っています'],['shower','天気雨',258,690,70,'晴れたまま、雨が降っています'],['aero','青空',336,528,72,'空が、いちばん青いところに来ました']].map(([k,ja,b,r,R,t])=>{const[x,z]=polar(b,r);return{k,ja,x,z,R,t}});
 const WXV=`#version 300 es
 precision highp float;precision highp int;uniform mat4 uVP;uniform vec3 uCam,uR;uniform float uTime,uK,uRoof;uniform vec4 uMk;uniform highp sampler2D uGC;out vec2 q;out float al;flat out float hh;
 vec3 h3(float n){return fract(sin(vec3(n,n+17.3,n+41.7))*vec3(43758.5453,22578.1459,19642.349));}
