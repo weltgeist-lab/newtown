@@ -167,7 +167,7 @@ W3.vehicles=function(){const up=fn=>{const k=ringK();fn(k);return{o:E.upload(k.m
   const mp=ringPath(MONO.r);this.mono=new Line(MONO,mp,s=>s.b/360*mp.len,{hold:48,onStop:(v,s)=>UI.onStop(v,s)});const bp=ringPath(BUS.r);this.bus=new Line(BUS,bp,s=>s.b/360*bp.len,{hold:16,onStop:(v,s)=>UI.onStop(v,s)});const sp=mkPath(spline(BOAT.pts));this.boat=new Line(BOAT,sp,s=>sp.L[s.at*16],{hold:0,onStop:(v,s)=>UI.onStop(v,s)});
   this.lines=[this.mono,this.bus,this.boat]};
 /* 乗り物の行列一覧 [mesh,model] */
-W3.dynList=function(t){const o=[];if(!this.mono)return o;fairDyn(this,o,t);
+W3.dynList=function(t){const o=[];if(!this.mono)return o;fairDyn(this,o,t);musDyn(this,o,t);
   {const f=FACI.B11,y=f.y+PZCY;for(const b of[0,Math.PI])for(const[k,th]of[['handH',ST.t/12*6.28318],['handM',(ST.t%1)*6.28318]]){const a=f.yaw+b,c=Math.cos(a),s=Math.sin(a),C=Math.cos(th),S=Math.sin(th);o.push([this.vm[k],new Float32Array([C*c,-S,-C*s,0,S*c,C,-S*s,0,s,0,c,0,f.x,y,f.z,1]),f.x,y,f.z])}}
   for(const v of this.mono.v)for(const d of[-10.8,-3.6,3.6,10.8]){const[x,z,a]=this.mono.path.at(v.s+d),tail=d<-9,m=M4.trs(x,8.54,z,a+(tail?Math.PI:0));o.push([Math.abs(d)>9?this.vm.monoH:this.vm.mono,m,x,8.5,z]);const open=v.at&&!v.at.closed&&v.dw>.9&&v.dw<MONO.dwell-.7;o.push([open?(tail?this.vm.doorR:this.vm.doorL):this.vm.door,m,x,8.5,z])}
   for(const v of this.bus.v){const[x,z,a]=this.bus.path.at(v.s);const y=H(x,z);const e=2.9,h0=H(x+Math.sin(a)*e,z+Math.cos(a)*e),h1=H(x-Math.sin(a)*e,z-Math.cos(a)*e);const m=M4.trs(x,Math.max(y,(h0+h1)/2)+.02,z,a);o.push([this.vm.bus,m,x,y,z])}
