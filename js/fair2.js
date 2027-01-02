@@ -4,15 +4,15 @@
 /* ───── 乗る ───── */
 const RD={car:{ja:'回転木馬',n:12,dur:64,out:[-7.4,12],a:[-8.2,12]},cup:{ja:'ティーカップ',n:8,dur:46,out:[8,17],a:[8.9,17]},bal:{ja:'ききゅう',n:8,dur:74,out:[-9.8,-13],a:[-10.9,-13]},swg:{ja:'空中ぶらんこ',n:14,dur:50,out:[8.4,-9],a:[9.5,-9]},whl:{ja:'観覧車',n:16,dur:140,out:[28,-40.4],a:[28,-41.6]}};
 const RF=K=>RD[K].f?RD[K].f():W3.rooms[56].f;
-function rideAt(K,i,t){const S=Math.sin,C=Math.cos;if(K==='moon'){const[a,h]=moonAt(t);return[20.4+S(a)*3.3,5.75+h-.5,-16+C(a)*3.3,a,1.35]}const[x,z]=FRD[K];
+function rideAt(K,i,t){const S=Math.sin,C=Math.cos;if(RD[K].s)return[...RD[K].s,.72];if(K==='moon'){const[a,h]=moonAt(t);return[20.4+S(a)*3.3,5.75+h-.5,-16+C(a)*3.3,a,1.35]}const[x,z]=FRD[K];
  if(K==='car'){const a=t*.20+i/12*TAU;return[x+S(a)*6.38-C(a)*.44,.55+.17*S(t*1.1+i*2.1)+1.22,z+C(a)*6.38+S(a)*.44,a+Math.PI/2,.80]}
  if(K==='cup'){const a=-t*.14+i/8*TAU,q=i%2?5.3:3.1,b=t*.5*(i%2?1:-1)+i;return[x+S(a)*q-S(b)*.5,1.05,z+C(a)*q-C(b)*.5,b,.80]}
  if(K==='bal'){const a=t*.16+i/8*TAU;return[x+S(a)*7,.47+balH(i,t),z+C(a)*7,a+Math.PI/2-.62,1.16]}
  if(K==='swg'){const a=-t*.26+i/14*TAU;return[x+S(a)*6.04-C(a)*.09,2.73,z+C(a)*6.04+S(a)*.09,a-Math.PI/2,.80]}
  const a=i/16*TAU+t*.045;return[x+S(a)*15,15+C(a)*15,z,0,1.06]}
-function rideGo(K){const f=RF(K),R=RD[K];UI.sound('bell2');fade(()=>{let b=0,bd=1e9;const[lx,lz]=f.toL(ST.p[0],ST.p[2]);for(let i=0;i<R.n;i++){const q=rideAt(K,i,ST.clock),d=Math.hypot(q[0]-lx,q[2]-lz,q[1]*(K==='whl'?2:0));if(d<bd){bd=d;b=i}}const q=rideAt(K,b,ST.clock);ST.ob={K,i:b,t:0,py:q[3]};ST.yaw=q[3]-(K==='whl'?.35:0);ST.pitch=K==='whl'?-.2:-.04;UI.toast(R.ja)})}
+function rideGo(K){const f=RF(K),R=RD[K];UI.sound('bell2');fade(()=>{let b=0,bd=1e9;const[lx,lz]=f.toL(ST.p[0],ST.p[2]);for(let i=0;i<R.n;i++){const q=rideAt(K,i,ST.clock),d=Math.hypot(q[0]-lx,q[2]-lz,q[1]*(K==='whl'?2:0));if(d<bd){bd=d;b=i}}const q=rideAt(K,b,ST.clock);ST.ob={K,i:b,t:0,py:q[3]};ST.yaw=q[3]-(K==='whl'?.35:0);ST.pitch=K==='whl'?-.2:-.04;R.s||UI.toast(R.ja)})}
 function rideOff(){const s=ST.ob;if(!s||s.end)return;s.end=1;const R=RD[s.K],f=RF(s.K);UI.sound('door');fade(()=>{ST.ob=null;const[x,z]=f.toW(R.out[0],R.out[1]);ST.p=[x,f.y+(R.y||0)+.1,z];ST.vy=0;ST.eye=1.58})}
-function fairStep(dt){fairMusic();const c=ST.cr;if(c){c.t+=dt;if(c.t>7.2){ST.cr=null;if(c.win>=0){const S=new Set(SV.get('plush')||[]);S.add(c.win);SV.set('plush',[...S]);UI.toast(`${PLJ[c.win]}が とれました　${S.size} / 4`);UI.sound('chime')}else UI.toast('おしい')}}
+function fairStep(dt){HMU.step();fairMusic();const c=ST.cr;if(c){c.t+=dt;if(c.t>7.2){ST.cr=null;if(c.win>=0){const S=new Set(SV.get('plush')||[]);S.add(c.win);SV.set('plush',[...S]);UI.toast(`${PLJ[c.win]}が とれました　${S.size} / 4`);UI.sound('chime')}else UI.toast('おしい')}}
  const s=ST.ob;if(!s)return false;if((ST.p[1]>-30)!==!!RD[s.K].f){ST.ob=null;return false}const f=RF(s.K);s.t+=dt;const q=rideAt(s.K,s.i,ST.clock),[x,z]=f.toW(q[0],q[2]);ST.yaw+=((q[3]-s.py+9*Math.PI)%TAU+TAU)%TAU-Math.PI;s.py=q[3];ST.p=[x,f.y+q[1],z];ST.eye=q[4];if(s.t>RD[s.K].dur)rideOff();return true}
 /* オルゴール: 和音の進みだけ決めて、ふしは毎回すこしずつ変わる */
 const FMU={n:0};

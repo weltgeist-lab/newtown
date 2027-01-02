@@ -62,7 +62,7 @@ addEventListener('keyup',e=>{ST.keys[e.code]=0});addEventListener('blur',()=>{ST
 const turn=(dx,dy,k)=>{const s=k*(ST.fov||1.12)/1.12;ST.yaw-=dx*s;ST.pitch=clamp(ST.pitch-dy*s,-1.45,1.45)};
 /* ───── 行動の候補 ───── */
 let acts=[],actKey='';
-function findActs(){const o=[],[x,y,z]=ST.p;if(ST.ob)return[{label:'ここで降りる',fn:rideOff}];if(ST.sl)return ST.sl.sp?[{label:'ここで降りる',fn(){const s=ST.sl;ST.sl=null;fade(()=>{const[x,z]=s.f.toW(s.out[0],s.out[2]);ST.p=[x,s.f.y+s.out[1],z]})}}]:[];if(ST.scope)return[{label:'望遠鏡から離れる',fn(){ST.scope=0;ST.fov=1.12}}];
+function findActs(){const o=[],[x,y,z]=ST.p;if(ST.mm)return muMenu();if(ST.ob)return[{label:RD[ST.ob.K].s?'席を立つ':'ここで降りる',fn:rideOff}];if(ST.sl)return ST.sl.sp?[{label:'ここで降りる',fn(){const s=ST.sl;ST.sl=null;fade(()=>{const[x,z]=s.f.toW(s.out[0],s.out[2]);ST.p=[x,s.f.y+s.out[1],z]})}}]:[];if(ST.scope)return[{label:'望遠鏡から離れる',fn(){ST.scope=0;ST.fov=1.12}}];
   if(W3.ride){const v=W3.ride.v;if(v.at&&!v.at.closed&&v.dw>1)o.push({label:`${v.at.ja}で降りる`,fn:alight});return o}
   const near=Phys.near(x,z);for(const p of near)for(const l of p.lifts){const[a,b]=p.f.toL(x,z);const c=Math.cos(l.yaw),s=Math.sin(l.yaw),dx=a-l.x,dz=b-l.z;if(Math.abs(dx)<.95&&Math.abs(dz)<.95&&Math.abs(l.y+p.f.y-y)<.6&&!l.move){l.ys.forEach((q,i)=>{if(Math.abs(q-l.y)>.1)o.push({label:l.names[i]+'へ',fn(){l.move={from:l.y,to:q,t:0,d:Math.max(2.4,Math.abs(q-l.y)/2.4+1.4),ride:1};UI.sound('door')}})});return o}}
   for(const L of W3.lines||[])for(const v of L.v){if(!v.at||v.at.closed||v.dw<1.3)continue;const p=W3.vpos(v);const d=Math.hypot(p.x-x,p.z-z),ok=L===W3.mono?d<17&&y>8.6:L===W3.bus?d<9&&Math.abs(y-p.y)<2:d<15;if(ok)o.push({label:`${L===W3.mono?'モノレール':L===W3.bus?'バス':'遊覧船'}に乗る`,fn(){board(v)}})}

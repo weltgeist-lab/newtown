@@ -59,7 +59,7 @@ function hiTextures(L){const S=512,R=rng(77),P=new Uint8Array(65536);for(let i=0
 /* 地表の塗り分け: R=舗装 G=アスファルト B=土 */
 function makeSplat(){const S=2048,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),k=S/1280;g.fillStyle='#000';g.fillRect(0,0,S,S);g.setTransform(k,0,0,k,S/2,S/2);g.lineCap='round';g.lineJoin='round';
   const col={walk:'#f00',asph:'#0f0',dirt:'#00f'};
-  for(const f of[...FAC.filter(f=>f.pad!==0&&!f.open),...FILL]){const d=f.d==='G'||f.style==='site';g.save();g.translate(f.x,f.z);g.rotate(-f.yaw);g.fillStyle=d?'#00f':'#f00';const m=f.style?1.6:2.6;g.fillRect(-f.w/2-m,-f.d2/2-m,f.w+2*m,f.d2+2*m);
+  for(const f of[...FAC.filter(f=>f.pad!==0&&!f.open),...FILL]){const d=f.d==='G'||f.style==='site';g.save();g.translate(f.x,f.z);g.rotate(-f.yaw);g.fillStyle=d?'#00f':'#f00';const m=f.style?1.6:2.6;if(f.id==='D06'){g.fillRect(-25,-26.5,50,44);g.beginPath();g.ellipse(0,16,27,24,0,0,7);g.fill()}else g.fillRect(-f.w/2-m,-f.d2/2-m,f.w+2*m,f.d2+2*m);
     if(f.id==='C04'){g.fillStyle='#000';g.fillRect(-f.w/2-3,-22,f.w+6,f.d2/2+25);g.fillStyle='#00f';g.fillRect(-f.w/2+3,-14,f.w-6,f.d2/2+12);g.fillStyle='#f00';g.fillRect(-5,-24,10,f.d2/2+27)}
     if(f.id==='C01'||f.id==='C02'){g.fillStyle='#000';g.fillRect(-f.w/2-3,-f.d2/2-3,f.w+6,f.d2+6);g.fillStyle='#f00';if(f.id==='C01'){g.fillRect(-30,-24,60,3.5);g.fillRect(-30,-24,3.5,66);g.fillRect(26.5,-24,3.5,66);g.fillRect(-2,-24,4,66);g.fillRect(-30,14,60,3)}else{for(const[x,z]of[[-50,10],[0,-6],[50,10]])g.fillRect(x-24,z+7,48,8);g.fillRect(-52,17,104,7);g.fillRect(-3,8,6,20)}}
     if(f.id==='C05'){g.fillStyle='#00f';g.fillRect(-14,2,28,16)}
